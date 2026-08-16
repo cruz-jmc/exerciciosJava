@@ -7,15 +7,15 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        Product defaultProduct = new Product(); // Instancing the default constructor
+        Product defaultProduct = new Product(); // Instancing the default builder
 
         System.out.println("Enter product data: ");
         System.out.print("Name: ");
         String name = sc.nextLine();
         System.out.print("Price: ");
         double price = sc.nextDouble();
-        Product product = new Product(name, price); //Creating product with overload constructor
-// Exercising getters and setters
+        Product product = new Product(name, price); //Creating product with overload builder
+// Below: Exercising getters and setters
         product.setName("Computer");
         System.out.println("Updated name: " + product.getName());
         product.setPrice(1200.00);

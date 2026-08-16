@@ -7,17 +7,17 @@ public class Product {
 
     public Product () {
 
-    } // -> Default constructor
+    } // -> Default builder
 
     public Product(String name, double price, int quantity) {
         this.name = name;
         this.price = price;
-        this.quantity = quantity; // -> Overload constructor (is not being used)
+        this.quantity = quantity; // -> Overload builder (is not being used)
     }
 
     public Product(String name, double price) {
         this.name = name;
-        this.price = price; // -> Overload constructor (this is in using)
+        this.price = price; // -> Overload builder (this is in using)
     }
 
 // Below: Getters and Setters for privates abributes.
