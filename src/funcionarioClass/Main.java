@@ -1,30 +1,65 @@
 package funcionarioClass;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
-        Employee employee = new Employee();
 
-        System.out.print("Name: ");
-        employee.name = sc.nextLine();
-        System.out.print("Gross salary: ");
-        employee.grossSalary = sc.nextDouble();
-        System.out.print("Tax: ");
-        employee.tax = sc.nextDouble();
+        List<Employee> list = new ArrayList<>();
+
+        System.out.print("How many employees will be registered? ");
+        int registeredNumber = sc.nextInt();
+
+        for (int i = 0;i<registeredNumber; i++) {
+            System.out.println();
+            System.out.println("Employee #" + (i+1) + ": ");
+
+            System.out.print("Id: ");
+            int id = sc.nextInt();
+            while (hasId(list, id)) {
+                System.out.println("Id is already taken! Try again: ");
+                id = sc.nextInt();
+            }
+
+            System.out.print("Name: ");
+            sc.nextLine();
+            String name = sc.nextLine();
+            System.out.print("Salary: ");
+            Double salary = sc.nextDouble();
+            list.add(new Employee(id, name, salary));
+        }
 
         System.out.println();
-        System.out.println("Employee: " + employee);
+        System.out.println("Enter the employee id that will have salary increase : ");
+        int idChosen = sc.nextInt();
+
+        Employee emp = list.stream().filter(x -> x.getId() == idChosen).findFirst().orElse(null);
+        // -> Checking if the id of any employee exists in the list of employees with Lamba function
+
+        if (emp == null) {
+            System.out.println("This id does not exist!");
+        }
+        else {
+            System.out.print("Enter the percentage: ");
+            double percentage = sc.nextDouble();
+            emp.increaseSalary(percentage);
+        }
+
         System.out.println();
-
-        System.out.print("Which percentage to increase salary? ");
-        double percentage = sc.nextDouble();
-        employee.increaseSalary(percentage);
-
-        System.out.println();
-        System.out.println("Updated data: " + employee);
-
-
+        System.out.println("List of employees:");
+        for (Employee obj : list) {
+            System.out.println(obj);
+        }
     }
+
+    public static boolean hasId(List<Employee> list, int id) {
+        Employee emp = list.stream().filter(x -> x.getId() == id).findFirst().orElse(null);
+        return emp != null;
+    }
+    // hasId function (
 }
